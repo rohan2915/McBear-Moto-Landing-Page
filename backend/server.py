@@ -163,7 +163,7 @@ PRODUCTS = [
         "rating": 4.6,
         "reviewCount": 312,
         "images": [
-            "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600"
+            "https://images.unsplash.com/photo-1770923898118-b4f25f7e18eb?w=600"
         ],
         "description": "Premium anti-vibration phone mount that protects your phone camera from motorcycle vibrations. Universal fit for all smartphones.",
         "shortDescription": "Camera-safe anti-vibration phone mount",
@@ -196,7 +196,7 @@ PRODUCTS = [
         "rating": 4.8,
         "reviewCount": 87,
         "images": [
-            "https://images.unsplash.com/photo-1568772585407-9361bd37f8b4?w=600"
+            "https://images.unsplash.com/photo-1741417634505-08a1615455aa?w=600"
         ],
         "description": "Ultra-bright 6000K LED auxiliary lights with switchable beam patterns. Perfect for desert night rides.",
         "shortDescription": "6000K LED auxiliary lights with switchable beams",

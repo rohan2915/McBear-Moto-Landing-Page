@@ -310,10 +310,10 @@ function TrustBar() {
 // Category Grid
 function CategoryGrid() {
   const categories = [
-    { name: 'Rider Gear', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=800&q=80', link: '/category/rider-gear' },
-    { name: 'Accessories', image: 'https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=800&q=80', link: '/category/accessories' },
-    { name: 'Performance Parts', image: 'https://images.unsplash.com/photo-1568772585407-9361bd37f8b4?w=800&q=80', link: '/category/performance-parts' },
-    { name: 'New Arrivals', image: 'https://images.unsplash.com/photo-1558980664-769d59546b3d?w=800&q=80', link: '/category/new-arrivals' }
+    { name: 'Rider Gear', image: 'https://images.unsplash.com/photo-1760273054941-84f7077ce6b9?w=800&q=80', link: '/category/rider-gear' },
+    { name: 'Accessories', image: 'https://images.unsplash.com/photo-1761162840933-7b4e909485d9?w=800&q=80', link: '/category/accessories' },
+    { name: 'Performance Parts', image: 'https://images.unsplash.com/photo-1741417634505-08a1615455aa?w=800&q=80', link: '/category/performance-parts' },
+    { name: 'New Arrivals', image: 'https://images.unsplash.com/photo-1759776421981-c4ad3c596a10?w=800&q=80', link: '/category/new-arrivals' }
   ];
   
   return (
