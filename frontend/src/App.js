@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useParams, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { create } from 'zustand';
 import { 
   ShoppingCart, Menu, X, Search, Star, ChevronRight, ChevronDown, ChevronUp,
@@ -8,6 +8,49 @@ import {
 } from 'lucide-react';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL || '';
+
+// Scroll to section helper
+const scrollToSection = (sectionId) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    const headerOffset = 80;
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth'
+    });
+  }
+};
+
+// NavLink component for scroll navigation
+function NavScrollLink({ to, children, className, onClick, ...props }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  
+  const handleClick = (e) => {
+    e.preventDefault();
+    if (onClick) onClick();
+    
+    if (to.startsWith('/#')) {
+      const sectionId = to.substring(2);
+      if (location.pathname !== '/') {
+        navigate('/');
+        setTimeout(() => scrollToSection(sectionId), 100);
+      } else {
+        scrollToSection(sectionId);
+      }
+    } else {
+      navigate(to);
+    }
+  };
+  
+  return (
+    <a href={to} onClick={handleClick} className={className} {...props}>
+      {children}
+    </a>
+  );
+}
 
 // Zustand store for cart
 const useCartStore = create((set, get) => ({
@@ -108,9 +151,9 @@ function Header() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center space-x-8">
             <Link to="/" data-testid="nav-home" className="text-white hover:text-burnt-orange transition-colors font-medium">Home</Link>
-            <Link to="/#categories" data-testid="nav-gear" className="text-white hover:text-burnt-orange transition-colors font-medium">Gear</Link>
-            <Link to="/#best-sellers" data-testid="nav-best-sellers" className="text-white hover:text-burnt-orange transition-colors font-medium">Best Sellers</Link>
-            <Link to="/#about" data-testid="nav-about" className="text-white hover:text-burnt-orange transition-colors font-medium">About</Link>
+            <NavScrollLink to="/#categories" data-testid="nav-gear" className="text-white hover:text-burnt-orange transition-colors font-medium">Gear</NavScrollLink>
+            <NavScrollLink to="/#best-sellers" data-testid="nav-best-sellers" className="text-white hover:text-burnt-orange transition-colors font-medium">Best Sellers</NavScrollLink>
+            <NavScrollLink to="/#about" data-testid="nav-about" className="text-white hover:text-burnt-orange transition-colors font-medium">About</NavScrollLink>
           </nav>
           
           {/* Actions */}
@@ -146,9 +189,9 @@ function Header() {
         <div data-testid="mobile-menu" className="md:hidden bg-charcoal border-t border-white/10">
           <nav className="flex flex-col p-4 space-y-4">
             <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">Home</Link>
-            <Link to="/#categories" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">Gear</Link>
-            <Link to="/#best-sellers" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">Best Sellers</Link>
-            <Link to="/#about" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">About</Link>
+            <NavScrollLink to="/#categories" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">Gear</NavScrollLink>
+            <NavScrollLink to="/#best-sellers" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">Best Sellers</NavScrollLink>
+            <NavScrollLink to="/#about" onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:text-burnt-orange transition-colors font-medium py-2">About</NavScrollLink>
           </nav>
         </div>
       )}
@@ -268,20 +311,20 @@ function HeroSection() {
             Premium gear & accessories engineered for the UAE climate. From Dubai highways to desert trails.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Link 
+            <NavScrollLink 
               to="/#best-sellers"
               data-testid="hero-shop-gear-btn"
               className="bg-burnt-orange hover:bg-burnt-orange-hover text-white font-bold py-4 px-8 uppercase tracking-wider transition-colors text-center"
             >
               Shop Gear
-            </Link>
-            <Link 
+            </NavScrollLink>
+            <NavScrollLink 
               to="/#categories"
               data-testid="hero-explore-btn"
               className="bg-transparent border border-metallic-grey hover:border-white text-white font-bold py-4 px-8 uppercase tracking-wider transition-colors text-center"
             >
               Explore Accessories
-            </Link>
+            </NavScrollLink>
           </div>
         </div>
       </div>
@@ -431,7 +474,7 @@ function BestSellers({ products }) {
           <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight font-bold">
             Best Sellers
           </h2>
-          <Link to="/#categories" className="text-burnt-orange hover:text-burnt-orange-hover font-medium flex items-center gap-1">
+          <Link to="/category/rider-gear" className="text-burnt-orange hover:text-burnt-orange-hover font-medium flex items-center gap-1">
             View All <ChevronRight size={18} />
           </Link>
         </div>
