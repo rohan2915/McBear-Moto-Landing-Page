@@ -122,6 +122,7 @@ const useCartStore = create((set, get) => ({
 function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { cart, toggleCart } = useCartStore();
   
   useEffect(() => {
@@ -131,6 +132,7 @@ function Header() {
   }, []);
   
   return (
+    <>
     <header 
       data-testid="main-header"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -144,7 +146,8 @@ function Header() {
             <img 
               src="https://customer-assets.emergentagent.com/job_78a02953-d3a8-4c49-8d91-f89804375b17/artifacts/bezi5g1t_McBear%20Moto.jpg" 
               alt="McBear Moto" 
-              className="h-10 md:h-12 w-auto"
+              className="h-10 md:h-12 w-auto object-contain object-left"
+              style={{ maxWidth: '60px', objectPosition: 'left center' }}
             />
           </Link>
           
@@ -158,7 +161,11 @@ function Header() {
           
           {/* Actions */}
           <div className="flex items-center space-x-4">
-            <button data-testid="search-btn" className="text-white hover:text-burnt-orange transition-colors p-2">
+            <button 
+              data-testid="search-btn" 
+              onClick={() => setIsSearchOpen(true)}
+              className="text-white hover:text-burnt-orange transition-colors p-2"
+            >
               <Search size={22} />
             </button>
             <button 
@@ -196,6 +203,129 @@ function Header() {
         </div>
       )}
     </header>
+    
+    {/* Search Modal */}
+    {isSearchOpen && (
+      <SearchModal onClose={() => setIsSearchOpen(false)} />
+    )}
+    </>
+  );
+}
+
+// Search Modal Component
+function SearchModal({ onClose }) {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  
+  useEffect(() => {
+    const searchProducts = async () => {
+      if (query.length < 2) {
+        setResults([]);
+        return;
+      }
+      
+      setLoading(true);
+      try {
+        const res = await fetch(`${API_URL}/api/products`);
+        const data = await res.json();
+        const filtered = data.products.filter(p => 
+          p.name.toLowerCase().includes(query.toLowerCase()) ||
+          p.category.toLowerCase().includes(query.toLowerCase()) ||
+          p.description.toLowerCase().includes(query.toLowerCase())
+        );
+        setResults(filtered.slice(0, 6));
+      } catch (error) {
+        console.error('Search error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    const debounce = setTimeout(searchProducts, 300);
+    return () => clearTimeout(debounce);
+  }, [query]);
+  
+  const handleProductClick = (slug) => {
+    navigate(`/product/${slug}`);
+    onClose();
+  };
+  
+  return (
+    <>
+      <div className="fixed inset-0 bg-black/80 z-50" onClick={onClose} />
+      <div data-testid="search-modal" className="fixed top-0 left-0 right-0 z-50 bg-charcoal border-b border-white/10 p-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="flex-1 relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-metallic-grey" size={20} />
+              <input
+                type="text"
+                placeholder="Search products..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                autoFocus
+                data-testid="search-input"
+                className="w-full bg-matte-black border border-white/20 pl-12 pr-4 py-3 text-white placeholder-metallic-grey focus:border-burnt-orange focus:outline-none text-lg"
+              />
+            </div>
+            <button 
+              onClick={onClose}
+              data-testid="close-search-btn"
+              className="text-white hover:text-burnt-orange p-2"
+            >
+              <X size={24} />
+            </button>
+          </div>
+          
+          {loading && (
+            <p className="text-metallic-grey text-center py-4">Searching...</p>
+          )}
+          
+          {!loading && query.length >= 2 && results.length === 0 && (
+            <p className="text-metallic-grey text-center py-4">No products found for "{query}"</p>
+          )}
+          
+          {results.length > 0 && (
+            <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+              {results.map((product) => (
+                <button
+                  key={product.id}
+                  onClick={() => handleProductClick(product.slug)}
+                  data-testid={`search-result-${product.id}`}
+                  className="w-full flex items-center gap-4 p-3 bg-matte-black hover:bg-white/5 border border-white/10 transition-colors text-left"
+                >
+                  <img src={product.images[0]} alt={product.name} className="w-16 h-16 object-cover" />
+                  <div className="flex-1">
+                    <h3 className="font-medium text-white">{product.name}</h3>
+                    <p className="text-metallic-grey text-sm capitalize">{product.category.replace('-', ' ')}</p>
+                  </div>
+                  <span className="text-burnt-orange font-bold">{product.price} AED</span>
+                </button>
+              ))}
+            </div>
+          )}
+          
+          {query.length < 2 && (
+            <div className="text-center py-8">
+              <p className="text-metallic-grey mb-4">Popular searches:</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {['Helmet', 'Gloves', 'Jacket', 'Boots', 'Phone Mount'].map((term) => (
+                  <button
+                    key={term}
+                    onClick={() => setQuery(term)}
+                    className="px-4 py-2 bg-matte-black border border-white/20 text-white hover:border-burnt-orange transition-colors text-sm"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </>
   );
 }
 
