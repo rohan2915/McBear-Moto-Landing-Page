@@ -8,6 +8,7 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 - Working cart + checkout flow (mock data, no real payment)
 - WhatsApp support button
 - Source high-quality motorcycle lifestyle images
+- Bundle recommendations on checkout ("Complete Your Ride")
 
 ## User Personas
 1. **Primary**: UAE riders aged 30-60+, mid to upper income, seeking premium motorcycle gear
@@ -38,6 +39,14 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 - [x] Brand Story Section ("Why McBear Moto?")
 - [x] Footer with links and social icons
 
+### Category Pages (NEW)
+- [x] Rider Gear page (7 products)
+- [x] Accessories page (5 products)
+- [x] Performance Parts page (4 products)
+- [x] New Arrivals page (6 products)
+- [x] Breadcrumb navigation
+- [x] Product grid layout
+
 ### Product Page
 - [x] Product image gallery with thumbnails
 - [x] Product info (name, price, discount, rating, reviews)
@@ -57,6 +66,10 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 - [x] UAE emirate selection
 - [x] Cash on Delivery & Card payment options
 - [x] Order confirmation page
+- [x] **Bundle Recommendations (NEW)** - "Complete Your Ride"
+  - Complete Rider Bundle (20% off) - Helmet + Gloves + Body Armor
+  - Essential Accessories Pack (18% off) - Phone Mount + Tank Bag + Tank Grips
+  - Performance Upgrade Kit (21% off) - LED Lights + Racing Levers + Fender Extender
 
 ### UI/UX Features
 - [x] Sticky header with transparent-to-solid scroll effect
@@ -65,13 +78,29 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 - [x] Smooth animations and hover effects
 - [x] Responsive design (mobile-first)
 
-### Products (Mock Data)
+### Products (16 Mock Products)
+
+**Rider Gear (7 products):**
 1. Predator Gold Helmet - 899 AED (user image)
-2. Tactical Saddle Bag Pro - 449 AED (user image)
-3. Impact Shield Body Armor - 749 AED (user image)
-4. Scoyco Knee Guards X2 - 299 AED (user image)
-5. Anti-Vibration Phone Mount - 149 AED
-6. LED Auxiliary Lights Kit - 349 AED
+2. Impact Shield Body Armor - 749 AED (user image)
+3. Scoyco Knee Guards X2 - 299 AED (user image)
+4. Premium Leather Riding Gloves - 249 AED
+5. Stealth Black Riding Jacket - 699 AED
+6. Tactical Riding Boots - 549 AED
+7. Classic Retro Helmet - 599 AED
+
+**Accessories (5 products):**
+1. Tactical Saddle Bag Pro - 449 AED (user image)
+2. Anti-Vibration Phone Mount - 149 AED
+3. Tank Grip Pads - 129 AED
+4. Bluetooth Helmet Intercom - 399 AED
+5. Waterproof Tank Bag - 329 AED
+
+**Performance Parts (4 products):**
+1. LED Auxiliary Lights Kit - 349 AED
+2. Akrapovic Slip-On Exhaust - 1899 AED
+3. Carbon Fiber Fender Extender - 189 AED
+4. Racing Levers Set - 279 AED
 
 ## Prioritized Backlog
 
@@ -80,6 +109,8 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 - [x] Product page
 - [x] Cart functionality
 - [x] Checkout flow
+- [x] Category pages with products
+- [x] Bundle recommendations
 
 ### P1 (High) - Next Phase
 - [ ] Actual backend database (MongoDB)
@@ -113,6 +144,8 @@ Design a premium, mobile-first Shopify e-commerce landing page and product page 
 ## Technical Notes
 - Frontend runs on port 3000
 - Backend runs on port 8001
-- Uses `REACT_APP_BACKEND_URL` for API calls
+- Uses `REACT_APP_BACKEND_URL` for API calls (set to http://localhost:8001)
 - Cart ID stored in localStorage
 - All product data is mock (in-memory)
+- 16 products across 4 categories
+- 3 bundle deals available on checkout
