@@ -41,6 +41,16 @@ const useCartStore = create((set, get) => ({
     set({ cart: data.cart, isCartOpen: true });
   },
   
+  addBundle: async (bundleId) => {
+    const cartId = get().cartId;
+    const res = await fetch(`${API_URL}/api/cart/${cartId}/add-bundle/${bundleId}`, {
+      method: 'POST'
+    });
+    const data = await res.json();
+    set({ cart: data.cart });
+    return data;
+  },
+  
   updateQuantity: async (productId, quantity) => {
     const cartId = get().cartId;
     const res = await fetch(`${API_URL}/api/cart/${cartId}/update`, {
@@ -704,6 +714,63 @@ function HomePage({ products }) {
   );
 }
 
+// Category Page
+function CategoryPage({ products }) {
+  const { category } = useParams();
+  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [categoryName, setCategoryName] = useState('');
+  
+  useEffect(() => {
+    let filtered = products;
+    let name = 'All Products';
+    
+    if (category === 'rider-gear') {
+      filtered = products.filter(p => p.category === 'rider-gear');
+      name = 'Rider Gear';
+    } else if (category === 'accessories') {
+      filtered = products.filter(p => p.category === 'accessories');
+      name = 'Accessories';
+    } else if (category === 'performance-parts') {
+      filtered = products.filter(p => p.category === 'performance-parts');
+      name = 'Performance Parts';
+    } else if (category === 'new-arrivals') {
+      filtered = products.filter(p => p.newArrival === true);
+      name = 'New Arrivals';
+    }
+    
+    setFilteredProducts(filtered);
+    setCategoryName(name);
+  }, [category, products]);
+  
+  return (
+    <div data-testid="category-page" className="pt-20 md:pt-24 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Breadcrumb */}
+        <div className="flex items-center gap-2 text-sm mb-6">
+          <Link to="/" className="text-metallic-grey hover:text-burnt-orange">Home</Link>
+          <ChevronRight size={14} className="text-metallic-grey" />
+          <span className="text-white">{categoryName}</span>
+        </div>
+        
+        <h1 className="font-heading text-3xl sm:text-4xl uppercase font-bold mb-8">{categoryName}</h1>
+        
+        {filteredProducts.length === 0 ? (
+          <div className="text-center py-16">
+            <p className="text-metallic-grey mb-4">No products found in this category</p>
+            <Link to="/" className="text-burnt-orange hover:underline">Browse All Products</Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // Product Page
 function ProductPage() {
   const { slug } = useParams();
@@ -987,13 +1054,34 @@ function ProductPage() {
 
 // Checkout Page
 function CheckoutPage() {
-  const { cart } = useCartStore();
+  const { cart, addBundle } = useCartStore();
+  const [bundles, setBundles] = useState([]);
   const [formData, setFormData] = useState({
     firstName: '', lastName: '', email: '', phone: '',
     address: '', city: '', emirate: 'Dubai', notes: '',
     paymentMethod: 'cod'
   });
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [addingBundle, setAddingBundle] = useState(null);
+  
+  useEffect(() => {
+    const fetchBundles = async () => {
+      try {
+        const res = await fetch(`${API_URL}/api/bundles`);
+        const data = await res.json();
+        setBundles(data.bundles);
+      } catch (error) {
+        console.error('Error fetching bundles:', error);
+      }
+    };
+    fetchBundles();
+  }, []);
+  
+  const handleAddBundle = async (bundleId) => {
+    setAddingBundle(bundleId);
+    await addBundle(bundleId);
+    setAddingBundle(null);
+  };
   
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1026,6 +1114,61 @@ function CheckoutPage() {
     <div data-testid="checkout-page" className="pt-20 md:pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="font-heading text-2xl sm:text-3xl uppercase font-bold mb-8">Checkout</h1>
+        
+        {/* Complete Your Ride - Bundle Recommendations */}
+        {bundles.length > 0 && (
+          <div data-testid="bundle-recommendations" className="mb-8">
+            <div className="bg-gradient-to-r from-burnt-orange/20 to-transparent border border-burnt-orange/30 p-6 mb-6">
+              <h2 className="font-heading text-xl uppercase font-bold mb-2 flex items-center gap-2">
+                <span className="text-burnt-orange">Complete Your Ride</span> - Save Up To 21%
+              </h2>
+              <p className="text-text-secondary text-sm mb-4">Bundle these popular items together and save!</p>
+              
+              <div className="grid md:grid-cols-3 gap-4">
+                {bundles.map((bundle) => (
+                  <div 
+                    key={bundle.id} 
+                    data-testid={`bundle-${bundle.id}`}
+                    className="bg-charcoal border border-white/10 p-4 hover:border-burnt-orange/50 transition-all"
+                  >
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="bg-burnt-orange text-white text-xs font-bold px-2 py-1">
+                        SAVE {bundle.discountPercent}%
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-sm uppercase font-bold mb-1">{bundle.name}</h3>
+                    <p className="text-metallic-grey text-xs mb-3">{bundle.description}</p>
+                    
+                    <div className="flex gap-1 mb-3">
+                      {bundle.productDetails?.slice(0, 3).map((product, idx) => (
+                        <img 
+                          key={idx} 
+                          src={product.images[0]} 
+                          alt={product.name}
+                          className="w-12 h-12 object-cover border border-white/10"
+                        />
+                      ))}
+                    </div>
+                    
+                    <div className="flex items-baseline gap-2 mb-3">
+                      <span className="text-burnt-orange font-bold">{bundle.bundlePrice} AED</span>
+                      <span className="text-metallic-grey line-through text-sm">{bundle.originalTotal} AED</span>
+                    </div>
+                    
+                    <button
+                      data-testid={`add-bundle-${bundle.id}`}
+                      onClick={() => handleAddBundle(bundle.id)}
+                      disabled={addingBundle === bundle.id}
+                      className="w-full bg-burnt-orange hover:bg-burnt-orange-hover disabled:bg-metallic-grey text-white font-bold py-2 text-xs uppercase tracking-wider transition-colors"
+                    >
+                      {addingBundle === bundle.id ? 'Adding...' : 'Add Bundle to Cart'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
         
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Form */}
@@ -1183,13 +1326,19 @@ function CheckoutPage() {
                       <span className="text-metallic-grey">Subtotal</span>
                       <span>{cart.total} AED</span>
                     </div>
+                    {cart.bundleDiscount > 0 && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-burnt-orange">Bundle Savings</span>
+                        <span className="text-burnt-orange">-{cart.bundleDiscount} AED</span>
+                      </div>
+                    )}
                     <div className="flex justify-between text-sm">
                       <span className="text-metallic-grey">Shipping</span>
                       <span className="text-burnt-orange">FREE</span>
                     </div>
                     <div className="flex justify-between text-lg font-bold pt-2 border-t border-white/10">
                       <span>Total</span>
-                      <span data-testid="checkout-total">{cart.total} AED</span>
+                      <span data-testid="checkout-total">{cart.bundleDiscount ? cart.total - cart.bundleDiscount : cart.total} AED</span>
                     </div>
                   </div>
                 </>
@@ -1232,7 +1381,7 @@ function App() {
             <Route path="/" element={<HomePage products={products} />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/category/:category" element={<HomePage products={products} />} />
+            <Route path="/category/:category" element={<CategoryPage products={products} />} />
           </Routes>
         </main>
         <Footer />

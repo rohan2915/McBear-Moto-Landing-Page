@@ -217,6 +217,342 @@ PRODUCTS = [
         "deliveryDays": "3-5",
         "featured": True,
         "bestSeller": False
+    },
+    {
+        "id": "7",
+        "name": "Premium Leather Riding Gloves",
+        "slug": "premium-leather-riding-gloves",
+        "category": "rider-gear",
+        "price": 249,
+        "originalPrice": 299,
+        "currency": "AED",
+        "rating": 4.7,
+        "reviewCount": 184,
+        "images": [
+            "https://images.unsplash.com/photo-1585153520999-d4f056ce8635?w=600"
+        ],
+        "description": "Premium goatskin leather gloves with carbon fiber knuckle protection. Touchscreen compatible fingertips.",
+        "shortDescription": "Goatskin leather gloves with carbon knuckle guards",
+        "benefits": [
+            "Genuine goatskin leather",
+            "Carbon fiber knuckle protection",
+            "Touchscreen compatible",
+            "Reinforced palm grip",
+            "Breathable mesh panels"
+        ],
+        "specs": {
+            "Material": "Goatskin leather + carbon fiber",
+            "Protection": "CE Level 1 knuckles",
+            "Features": "Touchscreen compatible",
+            "Closure": "Velcro wrist strap"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": False,
+        "bestSeller": True
+    },
+    {
+        "id": "8",
+        "name": "Stealth Black Riding Jacket",
+        "slug": "stealth-black-riding-jacket",
+        "category": "rider-gear",
+        "price": 699,
+        "originalPrice": 849,
+        "currency": "AED",
+        "rating": 4.9,
+        "reviewCount": 92,
+        "images": [
+            "https://images.unsplash.com/photo-1610643981357-8b6a16ae2521?w=600"
+        ],
+        "description": "Premium textile riding jacket with CE Level 2 armor at shoulders and elbows. Waterproof and breathable membrane.",
+        "shortDescription": "CE Level 2 armored textile riding jacket",
+        "benefits": [
+            "CE Level 2 shoulder & elbow armor",
+            "Waterproof breathable membrane",
+            "Removable thermal liner",
+            "Reflective panels for visibility",
+            "Multiple ventilation zippers"
+        ],
+        "specs": {
+            "Material": "600D Cordura textile",
+            "Protection": "CE Level 2 armor",
+            "Waterproof": "10,000mm rating",
+            "Liner": "Removable thermal"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": True,
+        "bestSeller": False,
+        "newArrival": True
+    },
+    {
+        "id": "9",
+        "name": "Tactical Riding Boots",
+        "slug": "tactical-riding-boots",
+        "category": "rider-gear",
+        "price": 549,
+        "originalPrice": 649,
+        "currency": "AED",
+        "rating": 4.8,
+        "reviewCount": 76,
+        "images": [
+            "https://images.unsplash.com/photo-1637806379023-638d21901ecf?w=600"
+        ],
+        "description": "Ankle-protecting riding boots with oil-resistant sole and reinforced toe box. Comfortable for all-day riding.",
+        "shortDescription": "Ankle-protecting boots with reinforced protection",
+        "benefits": [
+            "Reinforced ankle protection",
+            "Oil-resistant rubber sole",
+            "Steel toe cap",
+            "Waterproof leather upper",
+            "Anti-slip heel grip"
+        ],
+        "specs": {
+            "Material": "Full grain leather",
+            "Protection": "Steel toe + ankle guards",
+            "Sole": "Oil-resistant rubber",
+            "Waterproof": "Yes"
+        },
+        "inStock": True,
+        "deliveryDays": "3-5",
+        "featured": False,
+        "bestSeller": False,
+        "newArrival": True
+    },
+    {
+        "id": "10",
+        "name": "Akrapovic Slip-On Exhaust",
+        "slug": "akrapovic-slip-on-exhaust",
+        "category": "performance-parts",
+        "price": 1899,
+        "originalPrice": 2199,
+        "currency": "AED",
+        "rating": 5.0,
+        "reviewCount": 43,
+        "images": [
+            "https://images.unsplash.com/photo-1771252297207-eca148228341?w=600"
+        ],
+        "description": "Titanium slip-on exhaust system with carbon fiber end cap. Increases power by up to 5HP while reducing weight.",
+        "shortDescription": "Titanium slip-on exhaust with +5HP gain",
+        "benefits": [
+            "+5HP power increase",
+            "3kg weight reduction",
+            "Deep aggressive sound",
+            "Titanium construction",
+            "Easy bolt-on installation"
+        ],
+        "specs": {
+            "Material": "Titanium + carbon fiber",
+            "Weight Saving": "3kg vs stock",
+            "Power Gain": "+5HP",
+            "Sound": "Race-inspired deep tone"
+        },
+        "inStock": True,
+        "deliveryDays": "5-7",
+        "featured": True,
+        "bestSeller": False
+    },
+    {
+        "id": "11",
+        "name": "Tank Grip Pads",
+        "slug": "tank-grip-pads",
+        "category": "accessories",
+        "price": 129,
+        "originalPrice": 159,
+        "currency": "AED",
+        "rating": 4.6,
+        "reviewCount": 245,
+        "images": [
+            "https://images.unsplash.com/photo-1770130709247-53e106d03567?w=600"
+        ],
+        "description": "Non-slip tank grip pads for better control during spirited riding. Easy peel-and-stick installation.",
+        "shortDescription": "Non-slip tank grips for better control",
+        "benefits": [
+            "Superior grip in all conditions",
+            "Easy peel-and-stick install",
+            "Leaves no residue on removal",
+            "UV and heat resistant",
+            "Universal fit templates"
+        ],
+        "specs": {
+            "Material": "High-grip rubber compound",
+            "Adhesive": "3M industrial grade",
+            "Thickness": "2mm",
+            "Coverage": "Full tank sides"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": False,
+        "bestSeller": True
+    },
+    {
+        "id": "12",
+        "name": "Carbon Fiber Fender Extender",
+        "slug": "carbon-fiber-fender-extender",
+        "category": "performance-parts",
+        "price": 189,
+        "originalPrice": 229,
+        "currency": "AED",
+        "rating": 4.5,
+        "reviewCount": 67,
+        "images": [
+            "https://images.unsplash.com/photo-1769537754889-8d731b83547f?w=600"
+        ],
+        "description": "Genuine carbon fiber front fender extender. Protects radiator and engine from road debris.",
+        "shortDescription": "Carbon fiber fender extender for protection",
+        "benefits": [
+            "100% real carbon fiber",
+            "Protects radiator from debris",
+            "Reduces stone chips",
+            "Lightweight construction",
+            "Easy bolt-on fitment"
+        ],
+        "specs": {
+            "Material": "3K carbon fiber weave",
+            "Weight": "85 grams",
+            "Finish": "Gloss clear coat",
+            "Fitment": "Universal with hardware"
+        },
+        "inStock": True,
+        "deliveryDays": "3-5",
+        "featured": False,
+        "bestSeller": False
+    },
+    {
+        "id": "13",
+        "name": "Bluetooth Helmet Intercom",
+        "slug": "bluetooth-helmet-intercom",
+        "category": "accessories",
+        "price": 399,
+        "originalPrice": 499,
+        "currency": "AED",
+        "rating": 4.7,
+        "reviewCount": 156,
+        "images": [
+            "https://images.unsplash.com/photo-1760273054941-84f7077ce6b9?w=600"
+        ],
+        "description": "Bluetooth 5.0 helmet communication system with 2km range. Crystal clear audio for music and calls.",
+        "shortDescription": "Bluetooth 5.0 intercom with 2km range",
+        "benefits": [
+            "2km rider-to-rider range",
+            "Bluetooth 5.0 connectivity",
+            "20 hour battery life",
+            "Noise-canceling microphone",
+            "FM radio built-in"
+        ],
+        "specs": {
+            "Bluetooth": "5.0",
+            "Range": "2km line of sight",
+            "Battery": "20 hours talk time",
+            "Waterproof": "IP67"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": True,
+        "bestSeller": True,
+        "newArrival": True
+    },
+    {
+        "id": "14",
+        "name": "Racing Levers Set",
+        "slug": "racing-levers-set",
+        "category": "performance-parts",
+        "price": 279,
+        "originalPrice": 349,
+        "currency": "AED",
+        "rating": 4.8,
+        "reviewCount": 98,
+        "images": [
+            "https://images.unsplash.com/photo-1769537754973-e20b4295a598?w=600"
+        ],
+        "description": "CNC machined aluminum brake and clutch levers with 6-position adjustability. Foldable design prevents breakage.",
+        "shortDescription": "CNC aluminum adjustable racing levers",
+        "benefits": [
+            "6-position adjustability",
+            "Foldable crash protection",
+            "CNC machined aluminum",
+            "Precision ball bearings",
+            "Multiple color options"
+        ],
+        "specs": {
+            "Material": "6061 T6 aluminum",
+            "Adjustment": "6 positions",
+            "Feature": "Foldable design",
+            "Finish": "Anodized"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": False,
+        "bestSeller": False,
+        "newArrival": True
+    },
+    {
+        "id": "15",
+        "name": "Waterproof Tank Bag",
+        "slug": "waterproof-tank-bag",
+        "category": "accessories",
+        "price": 329,
+        "originalPrice": 399,
+        "currency": "AED",
+        "rating": 4.6,
+        "reviewCount": 134,
+        "images": [
+            "https://images.unsplash.com/photo-1761162840933-7b4e909485d9?w=600"
+        ],
+        "description": "Magnetic mount tank bag with clear phone pocket. 15L capacity expandable to 20L.",
+        "shortDescription": "Magnetic tank bag with phone pocket",
+        "benefits": [
+            "Strong magnetic mount",
+            "Clear touchscreen phone pocket",
+            "15L expandable to 20L",
+            "Rain cover included",
+            "Shoulder strap for off-bike use"
+        ],
+        "specs": {
+            "Capacity": "15L-20L expandable",
+            "Mount": "6 strong magnets",
+            "Material": "1680D nylon",
+            "Waterproof": "With rain cover"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": False,
+        "bestSeller": False,
+        "newArrival": True
+    },
+    {
+        "id": "16",
+        "name": "Classic Retro Helmet",
+        "slug": "classic-retro-helmet",
+        "category": "rider-gear",
+        "price": 599,
+        "originalPrice": 749,
+        "currency": "AED",
+        "rating": 4.8,
+        "reviewCount": 67,
+        "images": [
+            "https://images.unsplash.com/photo-1759776421981-c4ad3c596a10?w=600"
+        ],
+        "description": "Vintage-style open face helmet with modern safety features. Premium leather interior.",
+        "shortDescription": "Vintage style helmet with modern safety",
+        "benefits": [
+            "DOT certified safety",
+            "Premium leather interior",
+            "Vintage aesthetic",
+            "Lightweight fiberglass shell",
+            "Removable visor"
+        ],
+        "specs": {
+            "Material": "Fiberglass composite",
+            "Interior": "Premium leather",
+            "Certification": "DOT",
+            "Weight": "1.1kg"
+        },
+        "inStock": True,
+        "deliveryDays": "2-5",
+        "featured": False,
+        "bestSeller": False,
+        "newArrival": True
     }
 ]
 
@@ -390,6 +726,83 @@ def get_categories():
             {"id": "new-arrivals", "name": "New Arrivals", "description": "Latest additions to our collection"}
         ]
     }
+
+# Bundle recommendations for checkout
+BUNDLES = [
+    {
+        "id": "bundle-1",
+        "name": "Complete Rider Bundle",
+        "description": "Helmet + Gloves + Body Armor",
+        "products": ["1", "7", "3"],
+        "originalTotal": 2247,
+        "bundlePrice": 1799,
+        "savings": 448,
+        "discountPercent": 20
+    },
+    {
+        "id": "bundle-2", 
+        "name": "Essential Accessories Pack",
+        "description": "Phone Mount + Tank Bag + Tank Grips",
+        "products": ["5", "15", "11"],
+        "originalTotal": 607,
+        "bundlePrice": 499,
+        "savings": 108,
+        "discountPercent": 18
+    },
+    {
+        "id": "bundle-3",
+        "name": "Performance Upgrade Kit",
+        "description": "LED Lights + Racing Levers + Fender Extender",
+        "products": ["6", "14", "12"],
+        "originalTotal": 817,
+        "bundlePrice": 649,
+        "savings": 168,
+        "discountPercent": 21
+    }
+]
+
+@app.get("/api/bundles")
+def get_bundles():
+    bundles_with_products = []
+    for bundle in BUNDLES:
+        bundle_products = [p for p in PRODUCTS if p["id"] in bundle["products"]]
+        bundles_with_products.append({
+            **bundle,
+            "productDetails": bundle_products
+        })
+    return {"bundles": bundles_with_products}
+
+@app.post("/api/cart/{cart_id}/add-bundle/{bundle_id}")
+def add_bundle_to_cart(cart_id: str, bundle_id: str):
+    if cart_id not in CARTS:
+        CARTS[cart_id] = {"items": [], "total": 0, "itemCount": 0}
+    
+    bundle = next((b for b in BUNDLES if b["id"] == bundle_id), None)
+    if not bundle:
+        raise HTTPException(status_code=404, detail="Bundle not found")
+    
+    cart = CARTS[cart_id]
+    
+    for product_id in bundle["products"]:
+        product = next((p for p in PRODUCTS if p["id"] == product_id), None)
+        if product:
+            existing = next((i for i in cart["items"] if i["productId"] == product_id), None)
+            if existing:
+                existing["quantity"] += 1
+            else:
+                cart["items"].append({
+                    "productId": product_id,
+                    "quantity": 1,
+                    "product": product,
+                    "fromBundle": bundle_id
+                })
+    
+    cart["total"] = sum(i["product"]["price"] * i["quantity"] for i in cart["items"])
+    cart["itemCount"] = sum(i["quantity"] for i in cart["items"])
+    cart["bundleDiscount"] = bundle["savings"]
+    cart["bundleApplied"] = bundle["name"]
+    
+    return {"cart": cart, "bundle": bundle}
 
 if __name__ == "__main__":
     import uvicorn

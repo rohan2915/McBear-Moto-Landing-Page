@@ -176,6 +176,88 @@ class McBearMotoAPITester:
         
         return success1 and success2 and success3
 
+    def test_category_product_counts(self):
+        """Test specific category product counts as per requirements"""
+        print("\n📊 Testing Category Product Counts...")
+        
+        # Test rider-gear category (should have 7 products)
+        success1, response1 = self.run_test("Rider Gear Category", "GET", "api/products?category=rider-gear", 200)
+        rider_gear_count = len(response1.get('products', [])) if success1 else 0
+        print(f"   Rider Gear products: {rider_gear_count} (expected: 7)")
+        
+        # Test accessories category (should have 5 products)
+        success2, response2 = self.run_test("Accessories Category", "GET", "api/products?category=accessories", 200)
+        accessories_count = len(response2.get('products', [])) if success2 else 0
+        print(f"   Accessories products: {accessories_count} (expected: 5)")
+        
+        # Test performance-parts category (should have 4 products)
+        success3, response3 = self.run_test("Performance Parts Category", "GET", "api/products?category=performance-parts", 200)
+        performance_count = len(response3.get('products', [])) if success3 else 0
+        print(f"   Performance Parts products: {performance_count} (expected: 4)")
+        
+        # Test new-arrivals (should have 6 products with newArrival=true)
+        success4, all_products_response = self.run_test("All Products for New Arrivals", "GET", "api/products", 200)
+        new_arrivals_count = 0
+        if success4:
+            all_products = all_products_response.get('products', [])
+            new_arrivals_count = len([p for p in all_products if p.get('newArrival', False)])
+        print(f"   New Arrivals products: {new_arrivals_count} (expected: 6)")
+        
+        # Verify counts match requirements
+        counts_correct = (
+            rider_gear_count == 7 and
+            accessories_count == 5 and
+            performance_count == 4 and
+            new_arrivals_count == 6
+        )
+        
+        if counts_correct:
+            print("✅ All category counts match requirements")
+        else:
+            print("❌ Category counts don't match requirements")
+            
+        return success1 and success2 and success3 and success4 and counts_correct
+
+    def test_bundles_api(self):
+        """Test bundles API endpoint"""
+        print("\n🎁 Testing Bundles API...")
+        
+        success, response = self.run_test("Get Bundles", "GET", "api/bundles", 200)
+        if success and 'bundles' in response:
+            bundles = response['bundles']
+            print(f"   Found {len(bundles)} bundles (expected: 3)")
+            
+            # Verify bundle structure
+            for i, bundle in enumerate(bundles):
+                print(f"   Bundle {i+1}: {bundle.get('name', 'Unknown')}")
+                print(f"     Products: {len(bundle.get('products', []))}")
+                print(f"     Savings: {bundle.get('savings', 0)} AED ({bundle.get('discountPercent', 0)}%)")
+                
+            bundles_correct = len(bundles) == 3
+            if bundles_correct:
+                print("✅ Bundles API returns correct number of bundles")
+            else:
+                print("❌ Bundles API doesn't return expected 3 bundles")
+                
+            return success and bundles_correct
+        return False
+
+    def test_add_bundle_to_cart(self, bundle_id="bundle-1"):
+        """Test add bundle to cart"""
+        if not self.cart_id:
+            print("❌ No cart ID available for testing")
+            return False, {}
+        
+        success, response = self.run_test(f"Add Bundle to Cart ({bundle_id})", "POST", f"api/cart/{self.cart_id}/add-bundle/{bundle_id}", 200)
+        if success and 'cart' in response:
+            cart = response['cart']
+            bundle_info = response.get('bundle', {})
+            print(f"   Bundle added: {bundle_info.get('name', 'Unknown')}")
+            print(f"   Cart total: {cart.get('total', 0)} AED")
+            print(f"   Bundle discount: {cart.get('bundleDiscount', 0)} AED")
+            return True, cart
+        return False, {}
+
 def main():
     print("🚀 Starting McBear Moto API Tests")
     print("=" * 50)
@@ -189,6 +271,14 @@ def main():
     tester.test_health_check()
     success, products = tester.test_get_products()
     
+    # Verify total product count (should be 16)
+    if products:
+        print(f"\n📊 Total products found: {len(products)} (expected: 16)")
+        if len(products) == 16:
+            print("✅ Total product count matches requirement")
+        else:
+            print("❌ Total product count doesn't match requirement")
+    
     if products:
         # Test with first product
         first_product = products[0]
@@ -197,6 +287,10 @@ def main():
     
     tester.test_get_categories()
     tester.test_filtered_products()
+    
+    # Test new requirements
+    tester.test_category_product_counts()
+    tester.test_bundles_api()
     
     # Cart functionality tests
     print("\n🛒 Testing Cart Functionality...")
@@ -215,6 +309,10 @@ def main():
             second_product_id = products[1].get('id', '2')
             tester.test_add_to_cart(second_product_id, 1)
             tester.test_get_cart()
+        
+        # Test bundle functionality
+        tester.test_add_bundle_to_cart("bundle-1")
+        tester.test_get_cart()
         
         # Remove first product
         tester.test_remove_from_cart(first_product_id)
