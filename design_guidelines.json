@@ -1,0 +1,131 @@
+{
+  "theme": "dark",
+  "archetype": "2 (Performance Pro) & 5 (Jewel & Luxury)",
+  "colors": {
+    "background": "#0B0B0B",
+    "surface": "#1A1A1A",
+    "primary": "#FF6A00",
+    "primary_hover": "#E65C00",
+    "secondary": "#8A8A8A",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#CFCFCF",
+    "border": "rgba(255, 255, 255, 0.1)"
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Oswald, sans-serif",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter uppercase font-bold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight uppercase font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold uppercase tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium tracking-tight"
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "base": "text-base leading-relaxed text-[#CFCFCF]",
+      "small": "text-sm text-[#8A8A8A]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-bold text-[#FF6A00]"
+    }
+  },
+  "layout_and_spacing": {
+    "section_padding": "py-16 md:py-24",
+    "container_padding": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto",
+    "gap_standard": "gap-6 md:gap-8",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4 md:gap-6",
+    "card_padding": "p-6 md:p-8"
+  },
+  "surface_styles": {
+    "card_default": "bg-[#1A1A1A] border border-white/10 overflow-hidden",
+    "card_hover": "hover:-translate-y-1 hover:border-[#FF6A00]/50 transition-all duration-300 shadow-lg",
+    "button_primary": "bg-[#FF6A00] hover:bg-[#E65C00] text-white font-bold py-4 px-8 uppercase tracking-wider transition-colors inline-flex justify-center items-center text-center",
+    "button_secondary": "bg-transparent border border-[#8A8A8A] hover:border-white text-white font-bold py-4 px-8 uppercase tracking-wider transition-colors inline-flex justify-center items-center text-center",
+    "glass_header": "bg-[#0B0B0B]/80 backdrop-blur-xl border-b border-white/10"
+  },
+  "components": {
+    "hero": {
+      "overlay": "bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/40 to-transparent",
+      "alignment": "flex flex-col justify-end pb-12 px-4 sm:px-6 lg:px-8",
+      "height": "h-[80vh] md:h-[90vh] min-h-[600px]"
+    },
+    "trust_bar": {
+      "layout": "grid grid-cols-2 md:grid-cols-4 gap-4 bg-[#1A1A1A] py-8 px-4 border-y border-white/10",
+      "item_style": "flex flex-col items-center text-center space-y-3"
+    },
+    "carousel": {
+      "wrapper": "flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-6 pb-8 -mx-4 px-4 sm:mx-0 sm:px-0",
+      "item": "snap-start shrink-0 w-[280px] md:w-[320px]"
+    },
+    "accordion": {
+      "style": "border-b border-white/10 py-4",
+      "title": "text-lg font-bold text-white uppercase tracking-wide",
+      "content": "text-[#CFCFCF] pt-2"
+    }
+  },
+  "media": {
+    "hero_video_fallback": {
+      "url": "https://images.unsplash.com/photo-1763995981975-2a00317f0737",
+      "alt": "Man riding a motorcycle on a desert highway",
+      "description": "Hero background image showcasing the rugged rider lifestyle."
+    },
+    "lifestyle": {
+      "url": "https://images.unsplash.com/photo-1647540344914-fbf522d9e5a8",
+      "alt": "Motorcycle parked on highway",
+      "description": "Lifestyle section imagery showing a motorcycle in an open environment."
+    },
+    "categories": [
+      {
+        "name": "Helmets",
+        "url": "https://images.unsplash.com/photo-1631997673188-c0c07702bd25",
+        "alt": "Premium motorcycle helmet"
+      },
+      {
+        "name": "Jackets",
+        "url": "https://images.unsplash.com/photo-1654720110542-dddee085756f",
+        "alt": "Premium leather jacket"
+      },
+      {
+        "name": "Gloves",
+        "url": "https://images.unsplash.com/photo-1763919417453-dea1172b98fa",
+        "alt": "Riding gloves"
+      },
+      {
+        "name": "Accessories",
+        "url": "https://images.unsplash.com/photo-1770923898118-b4f25f7e18eb",
+        "alt": "Motorcycle accessories"
+      }
+    ],
+    "brand_story": {
+      "url": "https://images.unsplash.com/photo-1694918948641-0b2b007b23e0",
+      "alt": "Founder standing next to parked motorcycle"
+    },
+    "problem_solution": {
+      "url": "https://images.unsplash.com/photo-1770400770283-e9b1f97a205c",
+      "alt": "Carbon fiber texture and quality"
+    },
+    "product_gallery": [
+      {
+        "url": "https://images.unsplash.com/photo-1598319468015-a23879b6ec41",
+        "alt": "Dark motorcycle helmet side view"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1704977733553-e3d7d92c4d66",
+        "alt": "Dark motorcycle helmet front view"
+      }
+    ]
+  },
+  "icons_library": "lucide-react",
+  "animations": {
+    "hover_lift": "transition-transform duration-300 hover:-translate-y-1",
+    "fade_in_up": "initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}"
+  },
+  "instructions_to_main_agent": [
+    "Install and configure Google Fonts 'Oswald' (headings) and 'Inter' (body text) in the application.",
+    "Implement a strict dark theme interface using Matte Black (#0B0B0B) as the primary background and Dark Charcoal (#1A1A1A) for surface layers.",
+    "Use Burnt Orange (#FF6A00) exclusively for primary CTAs and active states.",
+    "Ensure all buttons are squared-off (rounded-none or max rounded-sm) to fit the rugged, industrial theme.",
+    "For the Category Grid, use an asymmetrical bento grid layout (e.g., first item spanning more columns/rows than the rest). Avoid boring, perfectly symmetrical squares.",
+    "The Hero section must have the image under a black gradient overlay (bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/40 to-transparent) to ensure header text is highly readable.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute in kebab-case (e.g., data-testid='add-to-cart-btn').",
+    "Product page image gallery should be horizontally swipeable on mobile and cleanly gridded on desktop.",
+    "Include a fixed floating WhatsApp button in the bottom right corner with a subtle green or orange pulse animation for support."
+  ]
+}
